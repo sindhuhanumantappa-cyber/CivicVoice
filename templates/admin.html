@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Admin Dashboard{% endblock %}
+{% block content %}<section class="page-heading"><span class="eyebrow">ADMINISTRATION</span><h1>Complaint Management</h1><p class="muted">Review citizen complaints and update their status.</p></section>
+<section class="panel"><div class="panel-head"><h2>PDF Reports</h2><span class="count">Download reports</span></div>
+<div class="report-actions">
+  <a class="button primary" href="{{ url_for('download_report', status='all') }}">Download All Complaints</a>
+  <a class="button" href="{{ url_for('download_report', status='submitted') }}">Submitted</a>
+  <a class="button" href="{{ url_for('download_report', status='under-review') }}">Under Review</a>
+  <a class="button" href="{{ url_for('download_report', status='in-progress') }}">In Progress</a>
+  <a class="button" href="{{ url_for('download_report', status='resolved') }}">Resolved / Solved</a>
+</div>
+<p class="muted">Each button downloads a PDF containing only complaints in that category.</p>
+</section>
+<section class="panel"><div class="panel-head"><h2>All complaints</h2><span class="count">{{ complaints|length }} total</span></div>
+{% if complaints %}<div class="table-scroll"><table><thead><tr><th>Citizen</th><th>Complaint</th><th>Problem Image</th><th>Location / Description</th><th>Status</th><th>Update</th></tr></thead><tbody>{% for item in complaints %}<tr><td>{{ item.citizen_name }}<small>{{ item.citizen_email }}</small></td><td>{{ item.title }}<small>{{ item.created_at }}</small></td><td>{% if item.image_filename %}<a href="{{ url_for('uploaded_file', filename=item.image_filename) }}" target="_blank" rel="noopener">View image</a>{% else %}<span class="muted">No image</span>{% endif %}</td><td>{{ item.location }}<small>{{ item.description }}</small></td><td><span class="status">{{ item.status }}</span></td><td><form class="inline-form" method="post" action="{{ url_for('update_status', complaint_id=item.id) }}"><select name="status"><option {% if item.status == 'Submitted' %}selected{% endif %}>Submitted</option><option {% if item.status == 'Under Review' %}selected{% endif %}>Under Review</option><option {% if item.status == 'In Progress' %}selected{% endif %}>In Progress</option><option {% if item.status == 'Resolved' %}selected{% endif %}>Resolved</option></select><button class="button small primary" type="submit">Save</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty"><div>📋</div><h3>No complaints submitted</h3><p>New citizen complaints will appear here.</p></div>{% endif %}</section>{% endblock %}

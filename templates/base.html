@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Digital Suggestion Box{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='language.js') }}"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}">🏛️ CivicVoice</a>
+  <nav>
+    <a href="{{ url_for('home') }}" data-en="Home" data-kn="ಮುಖಪುಟ">Home</a>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('dashboard') }}" data-en="My Dashboard" data-kn="ನನ್ನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್">My Dashboard</a>
+      <a href="{{ url_for('complaint') }}" data-en="Report Issue" data-kn="ದೂರು ಸಲ್ಲಿಸಿ">Report Issue</a>
+    {% endif %}
+    {% if session.get('is_admin') %}
+      <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+    {% endif %}
+    <button class="lang-btn" type="button" onclick="toggleLanguage()">ಕನ್ನಡ / English</button>
+    {% if session.get('user_id') or session.get('is_admin') %}
+      <a href="{{ url_for('logout') }}" data-en="Logout" data-kn="ಲಾಗ್ ಔಟ್">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}" data-en="Login" data-kn="ಲಾಗಿನ್">Login</a>
+      <a class="nav-cta" href="{{ url_for('register') }}" data-en="Register" data-kn="ನೋಂದಣಿ">Register</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Digital Suggestion Box · Academic prototype</footer>
+</body>
+</html>

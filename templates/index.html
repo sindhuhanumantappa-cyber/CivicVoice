@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Home | CivicVoice{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow" data-en="CITIZEN PARTICIPATION • BETTER COMMUNITIES" data-kn="ನಾಗರಿಕರ ಭಾಗವಹಿಸುವಿಕೆ • ಉತ್ತಮ ಸಮುದಾಯಗಳು">CITIZEN PARTICIPATION • BETTER COMMUNITIES</span>
+    <h1 data-en="Your voice can make your community better." data-kn="ನಿಮ್ಮ ಧ್ವನಿ ನಿಮ್ಮ ಸಮುದಾಯವನ್ನು ಉತ್ತಮಗೊಳಿಸಬಹುದು.">Your voice can make your community better.</h1>
+    <p data-en="Report local issues, share suggestions and follow the progress of your complaint in one simple place." data-kn="ಸ್ಥಳೀಯ ಸಮಸ್ಯೆಗಳನ್ನು ವರದಿ ಮಾಡಿ, ಸಲಹೆಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ನಿಮ್ಮ ದೂರಿನ ಪ್ರಗತಿಯನ್ನು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.">Report local issues, share suggestions and follow the progress of your complaint in one simple place.</p>
+    <div class="actions">
+      <a class="button primary" href="{{ url_for('register') }}" data-en="Get Started →" data-kn="ಪ್ರಾರಂಭಿಸಿ →">Get Started →</a>
+      <a class="button secondary" href="{{ url_for('login') }}" data-en="Citizen Login" data-kn="ನಾಗರಿಕರ ಲಾಗಿನ್">Citizen Login</a>
+    </div>
+  </div>
+  <div class="hero-art"><div class="art-circle">🏘️</div><div class="art-card">📍 <b>Local issues</b><small>One place to report</small></div><div class="art-card second">✓ <b>Track progress</b><small>Stay informed</small></div></div>
+</section>
+<section class="section">
+  <div class="section-heading"><span class="eyebrow">HOW IT WORKS</span><h2 data-en="A simple way to raise your voice" data-kn="ನಿಮ್ಮ ಸಮಸ್ಯೆ ತಿಳಿಸಲು ಸರಳ ವಿಧಾನ">A simple way to raise your voice</h2></div>
+  <div class="steps">
+    <article class="step"><span>01</span><div class="step-icon">👤</div><h3 data-en="Create an account" data-kn="ಖಾತೆ ರಚಿಸಿ">Create an account</h3><p data-en="Register as a citizen to get started." data-kn="ಪ್ರಾರಂಭಿಸಲು ನಾಗರಿಕರಾಗಿ ನೋಂದಾಯಿಸಿ.">Register as a citizen to get started.</p></article>
+    <article class="step"><span>02</span><div class="step-icon">📝</div><h3 data-en="Submit a complaint" data-kn="ದೂರು ಸಲ್ಲಿಸಿ">Submit a complaint</h3><p data-en="Describe the issue and where it happens." data-kn="ಸಮಸ್ಯೆ ಮತ್ತು ಅದರ ಸ್ಥಳವನ್ನು ವಿವರಿಸಿ.">Describe the issue and where it happens.</p></article>
+    <article class="step"><span>03</span><div class="step-icon">🔎</div><h3 data-en="Track the status" data-kn="ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ">Track the status</h3><p data-en="Check updates from your dashboard." data-kn="ನಿಮ್ಮ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ನವೀಕರಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.">Check updates from your dashboard.</p></article>
+  </div>
+</section>
+<section class="admin-strip"><div><h2>Administrator access</h2><p>For the project demonstration only.</p></div><a class="button secondary" href="{{ url_for('admin_login') }}">Admin Login</a></section>
+{% endblock %}
